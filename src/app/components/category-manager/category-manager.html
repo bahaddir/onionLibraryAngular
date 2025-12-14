@@ -1,0 +1,36 @@
+<div class="category-container">
+  <section class="add-category-section">
+    <h3>Yeni Kategori Ekle</h3>
+    <div class="input-group">
+      <input type="text" placeholder="Kategori adı..." 
+             [value]="newCategoryName()" (input)="onInputChange($event, newCategoryName)"/>
+      <button (click)="addCategory($event)" [disabled]="!newCategoryName()">Ekle</button>
+    </div>
+  </section>
+
+  <hr>
+
+  <div class="content-wrapper">
+    <div class="list-section">
+      <h3>Kategori Listesi</h3>
+      <ul class="category-list">
+        @for (cat of categories(); track $index) {
+          <li (click)="selectCategory(cat)" [class.active]="selectedCategory() === cat">
+            {{ cat.categoryName }}
+            <button class="delete-btn" (click)="deleteCategory(cat.id, $event)">Sil</button>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="detail-section">
+      @if (selectedCategory()) {
+        <div class="card">
+          <h4>Düzenle: {{ selectedCategory()?.categoryName }}</h4>
+          <input type="text" [value]="editCategoryName()" (input)="onInputChange($event, editCategoryName)">
+          <button (click)="updateCategory()">Güncelle</button>
+        </div>
+      }
+    </div>
+  </div>
+</div>
